@@ -2,9 +2,90 @@
 {
     internal class Program
     {
+        class Produkt
+        {
+            public string Namn;
+            public float KopPris;
+
+            public float SaljPris;
+
+            public int Antal;
+
+            public Produkt(string namn, float kopPris, float saljPris, int antal)
+            {
+                Namn = namn;
+                KopPris = kopPris;
+                SaljPris = saljPris;
+                Antal = antal;
+            }
+        }
+
         static void Main(string[] args)
         {
-            Console.WriteLine("Hello, World!");
+            bool korProgram = true;
+
+            float kassa = 1000.0f;
+
+            Produkt apple = new Produkt("Äpple", 2.5f, 5.0f, 20);
+
+            Produkt mjolk = new Produkt("Mjölk", 10.0f, 15.0f, 10);
+
+            Produkt brod = new Produkt("Bröd", 15.0f, 25.0f, 5);
+
+            List<Produkt> lager = new List<Produkt>();
+
+            lager.Add(apple);
+            lager.Add(mjolk);
+            lager.Add(brod);
+
+            while (korProgram == true)
+            {
+                Console.Clear();
+                huvudMeny();
+            }
+
+           
+
+            void huvudMeny()
+            {
+                Console.WriteLine("--- BUTIKSSIMULATOR ---");
+                Console.WriteLine($"Kassa: {kassa}kr");
+                Console.WriteLine("1. Visa produkter i lager");
+                Console.WriteLine("2. Sälj produkt till kund");
+                Console.WriteLine("3. Köp in produkt till lager");
+                Console.WriteLine("4. Avsluta \n");
+                Console.WriteLine("Välj ett alternativ: ");
+
+                int userInput = int.Parse(Console.ReadLine());
+
+                switch (userInput)
+                {
+                    case 1:
+                    {
+                        break;
+                    }
+                    case 2:
+                    {
+                        break;
+                    }
+                    case 3:
+                    {
+                        break;
+                    }
+                    case 4:
+                    {
+                        korProgram = false;
+                        break;
+                    }
+                    default:
+                    {
+                        Console.WriteLine("Ogiltigt val, försök igen");
+                        break;
+                    }
+
+                }
+             
+            }
         }
     }
 }
