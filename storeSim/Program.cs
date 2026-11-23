@@ -45,7 +45,13 @@
                 
             }
 
-           
+            void visaLager()
+            {
+                foreach (Produkt p in lager)
+                {
+                    Console.WriteLine($"index/siffra: {lager.IndexOf(p)},produkt:{p.Namn}, antal:{p.Antal}, kostnad:{p.SaljPris}");
+                }
+            }
 
             void huvudMeny()
             {
@@ -65,10 +71,7 @@
                     {
                             Console.Clear();
                             Console.WriteLine("--- PRODUKTER I LAGER ---");
-                            foreach (Produkt p in lager)
-                            {
-                                Console.WriteLine($"index: {lager.IndexOf(p)},produkt:{p.Namn}, antal:{p.Antal}, kostnad:{p.SaljPris}");
-                            }
+                            visaLager();
                             Console.ReadKey();
                         break;
                     }
@@ -77,10 +80,7 @@
                             Console.Clear();
 
                             Console.WriteLine("Vilken produkt vill du sälja? Ange siffra: ");
-                            foreach (Produkt p in lager)
-                            {
-                                Console.WriteLine($"index: {lager.IndexOf(p)},produkt:{p.Namn}, antal:{p.Antal}, kostnad:{p.SaljPris}");
-                            }
+                            visaLager();
 
                             int produktIndex = int.Parse(Console.ReadLine());
 
@@ -114,7 +114,47 @@
                     }
                     case 3:
                     {
-                        break;
+                            Console.Clear();
+
+                            Console.WriteLine("Vilken produkt vill du köpa in? Ange siffra:");
+                            visaLager();
+                            int produktIndex = int.Parse(Console.ReadLine());
+
+                            if (produktIndex >= 0 && produktIndex < lager.Count)
+                            {
+                                Produkt valdProdukt = lager[produktIndex];
+
+                                Console.WriteLine($"Hur många {valdProdukt.Namn} vill du köpa in?");
+                                int antalAttKopa = int.Parse(Console.ReadLine());
+
+                                if(antalAttKopa > 0)
+                                {
+                                    float kostnad = valdProdukt.KopPris * antalAttKopa;
+
+                                    if(kostnad <= kassa)
+                                    {
+                                        kassa -= kostnad;
+                                        valdProdukt.Antal += antalAttKopa;
+
+                                        Console.WriteLine($"Köpte in {antalAttKopa}st {valdProdukt.Namn} för {kostnad}kr.");
+                                    }
+                                    else
+                                    {
+                                        Console.WriteLine($"Du har inte råd! Det kostar {kostnad}kr men du har bara {kassa}kr.");
+                                    }
+                                }
+                                else
+                                {
+                                    Console.WriteLine("Antalet måste vara mer än 1");
+                                }
+                            }
+                            else
+                            {
+                                Console.WriteLine("felaktigt produktnummer.");
+                            }
+
+                            Console.ReadKey();
+                                break;
                     }
                     case 4:
                     {
