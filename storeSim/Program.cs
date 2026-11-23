@@ -75,8 +75,42 @@
                     case 2:
                     {
                             Console.Clear();
+
                             Console.WriteLine("Vilken produkt vill du sälja? Ange siffra: ");
-                        break;
+                            foreach (Produkt p in lager)
+                            {
+                                Console.WriteLine($"index: {lager.IndexOf(p)},produkt:{p.Namn}, antal:{p.Antal}, kostnad:{p.SaljPris}");
+                            }
+
+                            int produktIndex = int.Parse(Console.ReadLine());
+
+                            if(produktIndex >=0 && produktIndex < lager.Count)
+                            {
+                                Produkt valdProdukt = lager[produktIndex];
+
+                                Console.WriteLine($"Hur många {valdProdukt.Namn} vill du sälja?");
+                                int antalAttSalja = int.Parse(Console.ReadLine());
+
+                                if (antalAttSalja > 0 && antalAttSalja <= valdProdukt.Antal)
+                                {
+                                    float intakt = valdProdukt.SaljPris * antalAttSalja;
+                                    valdProdukt.Antal -= antalAttSalja;
+                                    kassa += intakt;
+                                    Console.WriteLine($"Sålde {antalAttSalja}st {valdProdukt.Namn} för {intakt} kr.");
+                                }
+                                else
+                                {
+                                    Console.WriteLine("Det finns inte tillräckligt många i lager (eller ogiltigt antal).");
+                                }
+                            }
+                            else
+                            {
+                                Console.WriteLine("Felaktigt produktnummer.");
+                            }
+
+                            Console.ReadKey();
+
+                            break;
                     }
                     case 3:
                     {
