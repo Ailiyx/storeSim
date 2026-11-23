@@ -42,6 +42,7 @@
             {
                 Console.Clear();
                 huvudMeny();
+                
             }
 
            
@@ -62,10 +63,19 @@
                 {
                     case 1:
                     {
+                            Console.Clear();
+                            Console.WriteLine("--- PRODUKTER I LAGER ---");
+                            foreach (Produkt p in lager)
+                            {
+                                Console.WriteLine($"index: {lager.IndexOf(p)},produkt:{p.Namn}, antal:{p.Antal}, kostnad:{p.SaljPris}");
+                            }
+                            Console.ReadKey();
                         break;
                     }
                     case 2:
                     {
+                            Console.Clear();
+                            Console.WriteLine("Vilken produkt vill du sälja? Ange siffra: ");
                         break;
                     }
                     case 3:
