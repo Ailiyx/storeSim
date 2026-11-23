@@ -2,7 +2,7 @@
 {
     internal class Program
     {
-        class Produkt
+        class Produkt // alla produkter är ett objekt från denna classen
         {
             public string Namn;
             public float KopPris;
@@ -11,7 +11,7 @@
 
             public int Antal;
 
-            public Produkt(string namn, float kopPris, float saljPris, int antal)
+            public Produkt(string namn, float kopPris, float saljPris, int antal) // constructor för produkter
             {
                 Namn = namn;
                 KopPris = kopPris;
@@ -22,30 +22,32 @@
 
         static void Main(string[] args)
         {
-            bool korProgram = true;
+            bool korProgram = true; // bool för att while loopen ska gälla
 
-            float kassa = 1000.0f;
+            float kassa = 1000.0f; // startpengar
 
+            //initialisering av produkter
             Produkt apple = new Produkt("Äpple", 2.5f, 5.0f, 20);
 
             Produkt mjolk = new Produkt("Mjölk", 10.0f, 15.0f, 10);
 
             Produkt brod = new Produkt("Bröd", 15.0f, 25.0f, 5);
 
-            List<Produkt> lager = new List<Produkt>();
+            List<Produkt> lager = new List<Produkt>(); //Lista för att spara produkter
 
+            //tilläga produkter i listan
             lager.Add(apple);
             lager.Add(mjolk);
             lager.Add(brod);
 
-            while (korProgram == true)
+            while (korProgram == true) //huvudprogrammet
             {
-                Console.Clear();
+                Console.Clear(); //alla console.Clear är för att consolen ska vara snyggare
                 huvudMeny();
                 
             }
 
-            void visaLager()
+            void visaLager() //visar produkter och deras: index, namn, antal, salupris
             {
                 foreach (Produkt p in lager)
                 {
@@ -53,7 +55,7 @@
                 }
             }
 
-            void huvudMeny()
+            void huvudMeny() // Metod för huvudmenyn
             {
                 Console.WriteLine("--- BUTIKSSIMULATOR ---");
                 Console.WriteLine($"Kassa: {kassa}kr");
@@ -65,14 +67,14 @@
 
                 int userInput = int.Parse(Console.ReadLine());
 
-                switch (userInput)
+                switch (userInput) //switch statement som validerar anändarinput
                 {
                     case 1:
                     {
                             Console.Clear();
                             Console.WriteLine("--- PRODUKTER I LAGER ---");
                             visaLager();
-                            Console.ReadKey();
+                            Console.ReadKey(); //Console.ReadKey används så att det finns en buffert tills huvudmenyn kommer tillbaka
                         break;
                     }
                     case 2:
@@ -82,9 +84,9 @@
                             Console.WriteLine("Vilken produkt vill du sälja? Ange siffra: ");
                             visaLager();
 
-                            int produktIndex = int.Parse(Console.ReadLine());
+                            int produktIndex = int.Parse(Console.ReadLine()); //parsar använder input
 
-                            if(produktIndex >=0 && produktIndex < lager.Count)
+                            if(produktIndex >=0 && produktIndex < lager.Count) //redogör om inputet är giltigt och genomför försäljningen
                             {
                                 Produkt valdProdukt = lager[produktIndex];
 
@@ -118,13 +120,20 @@
 
                             Console.WriteLine("Vilken produkt vill du köpa in? Ange siffra:");
                             visaLager();
+
+                            Console.WriteLine("Inköps pris per produkt:");
+                            foreach (Produkt p in lager)
+                            {
+                                Console.WriteLine($"{p.Namn}: {p.KopPris}");
+                            }
+                           
                             int produktIndex = int.Parse(Console.ReadLine());
 
-                            if (produktIndex >= 0 && produktIndex < lager.Count)
+                            if (produktIndex >= 0 && produktIndex < lager.Count) // som försäljningen men med inköp
                             {
                                 Produkt valdProdukt = lager[produktIndex];
 
-                                Console.WriteLine($"Hur många {valdProdukt.Namn} vill du köpa in?");
+                                Console.WriteLine($"Hur många/mycket {valdProdukt.Namn} vill du köpa in?");
                                 int antalAttKopa = int.Parse(Console.ReadLine());
 
                                 if(antalAttKopa > 0)
@@ -158,12 +167,12 @@
                     }
                     case 4:
                     {
-                        korProgram = false;
+                        korProgram = false; // avslutar programmet
                         break;
                     }
                     default:
                     {
-                        Console.WriteLine("Ogiltigt val, försök igen");
+                        Console.WriteLine("Ogiltigt val, försök igen"); //sker vid ogiltigt användar input
                         break;
                     }
 
