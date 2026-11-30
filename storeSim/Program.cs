@@ -79,36 +79,7 @@
                     }
                     case 2:
                     {
-                            Console.Clear();
-
-                            Console.WriteLine("Vilken produkt vill du sälja? Ange siffra: ");
-                            visaLager();
-
-                            int produktIndex = int.Parse(Console.ReadLine()); //parsar använder input
-
-                            if(produktIndex >=0 && produktIndex < lager.Count) //redogör om inputet är giltigt och genomför försäljningen
-                            {
-                                Produkt valdProdukt = lager[produktIndex];
-
-                                Console.WriteLine($"Hur många {valdProdukt.Namn} vill du sälja?");
-                                int antalAttSalja = int.Parse(Console.ReadLine());
-
-                                if (antalAttSalja > 0 && antalAttSalja <= valdProdukt.Antal)
-                                {
-                                    float intakt = valdProdukt.SaljPris * antalAttSalja;
-                                    valdProdukt.Antal -= antalAttSalja;
-                                    kassa += intakt;
-                                    Console.WriteLine($"Sålde {antalAttSalja}st {valdProdukt.Namn} för {intakt} kr.");
-                                }
-                                else
-                                {
-                                    Console.WriteLine("Det finns inte tillräckligt många i lager (eller ogiltigt antal).");
-                                }
-                            }
-                            else
-                            {
-                                Console.WriteLine("Felaktigt produktnummer.");
-                            }
+                            SaljProdukt();
 
                             Console.ReadKey();
 
@@ -118,49 +89,7 @@
                     {
                             Console.Clear();
 
-                            Console.WriteLine("Vilken produkt vill du köpa in? Ange siffra:");
-                            visaLager();
-
-                            Console.WriteLine("Inköps pris per produkt:");
-                            foreach (Produkt p in lager)
-                            {
-                                Console.WriteLine($"{p.Namn}: {p.KopPris}");
-                            }
-                           
-                            int produktIndex = int.Parse(Console.ReadLine());
-
-                            if (produktIndex >= 0 && produktIndex < lager.Count) // som försäljningen men med inköp
-                            {
-                                Produkt valdProdukt = lager[produktIndex];
-
-                                Console.WriteLine($"Hur många/mycket {valdProdukt.Namn} vill du köpa in?");
-                                int antalAttKopa = int.Parse(Console.ReadLine());
-
-                                if(antalAttKopa > 0)
-                                {
-                                    float kostnad = valdProdukt.KopPris * antalAttKopa;
-
-                                    if(kostnad <= kassa)
-                                    {
-                                        kassa -= kostnad;
-                                        valdProdukt.Antal += antalAttKopa;
-
-                                        Console.WriteLine($"Köpte in {antalAttKopa}st {valdProdukt.Namn} för {kostnad}kr.");
-                                    }
-                                    else
-                                    {
-                                        Console.WriteLine($"Du har inte råd! Det kostar {kostnad}kr men du har bara {kassa}kr.");
-                                    }
-                                }
-                                else
-                                {
-                                    Console.WriteLine("Antalet måste vara mer än 1");
-                                }
-                            }
-                            else
-                            {
-                                Console.WriteLine("felaktigt produktnummer.");
-                            }
+                            KopProdukt();
 
                             Console.ReadKey();
                                 break;
@@ -178,6 +107,87 @@
 
                 }
              
+            }
+
+            void SaljProdukt()
+            {
+                Console.Clear();
+
+                Console.WriteLine("Vilken produkt vill du sälja? Ange siffra: ");
+                visaLager();
+
+                int produktIndex = int.Parse(Console.ReadLine()); //parsar använder input
+
+                if (produktIndex >= 0 && produktIndex < lager.Count) //redogör om inputet är giltigt och genomför försäljningen
+                {
+                    Produkt valdProdukt = lager[produktIndex];
+
+                    Console.WriteLine($"Hur många/mycket {valdProdukt.Namn} vill du sälja?");
+                    int antalAttSalja = int.Parse(Console.ReadLine());
+
+                    if (antalAttSalja > 0 && antalAttSalja <= valdProdukt.Antal)
+                    {
+                        float intakt = valdProdukt.SaljPris * antalAttSalja;
+                        valdProdukt.Antal -= antalAttSalja;
+                        kassa += intakt;
+                        Console.WriteLine($"Sålde {antalAttSalja}st {valdProdukt.Namn} för {intakt} kr.");
+                    }
+                    else
+                    {
+                        Console.WriteLine("Det finns inte tillräckligt många i lager (eller ogiltigt antal).");
+                    }
+                }
+                else
+                {
+                    Console.WriteLine("Felaktigt produktnummer.");
+                }
+            }
+
+            void KopProdukt()
+            {
+                Console.WriteLine("Vilken produkt vill du köpa in? Ange siffra:");
+                visaLager();
+
+                Console.WriteLine("Inköps pris per produkt:");
+                foreach (Produkt p in lager)
+                {
+                    Console.Write($"{p.Namn}: {p.KopPris}kr ");
+                }
+
+                int produktIndex = int.Parse(Console.ReadLine());
+
+                if (produktIndex >= 0 && produktIndex < lager.Count) // som försäljningen men med inköp
+                {
+                    Produkt valdProdukt = lager[produktIndex];
+
+                    Console.WriteLine($"\nHur många/mycket {valdProdukt.Namn} vill du köpa in?");
+                    int antalAttKopa = int.Parse(Console.ReadLine());
+
+                    if (antalAttKopa > 0)
+                    {
+                        float kostnad = valdProdukt.KopPris * antalAttKopa;
+
+                        if (kostnad <= kassa)
+                        {
+                            kassa -= kostnad;
+                            valdProdukt.Antal += antalAttKopa;
+
+                            Console.WriteLine($"Köpte in {antalAttKopa}st {valdProdukt.Namn} för {kostnad}kr.");
+                        }
+                        else
+                        {
+                            Console.WriteLine($"Du har inte råd! Det kostar {kostnad}kr men du har bara {kassa}kr.");
+                        }
+                    }
+                    else
+                    {
+                        Console.WriteLine("Antalet måste vara mer än 1");
+                    }
+                }
+                else
+                {
+                    Console.WriteLine("felaktigt produktnummer.");
+                }
             }
         }
     }
